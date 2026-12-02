@@ -2,14 +2,14 @@
 
 
 RegisterCommand('livery', function(source, args)
-    local livery = tonumber(args[1])
+    local livery = tonumber(args[1]) or 0 -- evita error si no se escribe un número
     local ped = PlayerPedId()
     local veh = GetVehiclePedIsIn(ped, false)
     local count = GetVehicleLiveryCount(veh)
     local inveh = IsPedInAnyVehicle(ped, false)
 
     if inveh then
-        if livery <= count and livery ~= 0 then
+        if livery >= 1 and livery <= count then
             SetVehicleLivery(veh, livery)
 
         else
